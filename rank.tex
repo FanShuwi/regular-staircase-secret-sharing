@@ -1,0 +1,35 @@
+\paragraph{An exact rank formula.}
+Let $d$ be the number of classes, put $S=\prod_i s_i$, and for a coalition
+write $a_i=s_i q_i+r_i$, $0\le r_i<s_i$. Let $M=L S$ be the dimension
+of the dealer's unconditioned coefficient space. The nullity of the coalition's
+observation map on this space is
+\[
+ \sum_{j=0}^d\bigl(L-\textstyle\sum_i q_i-j\bigr)_+
+ [z^j]\prod_{i=1}^d(s_i-r_i+r_i z).
+\]
+In particular the reconstruction property includes recovery of all $M$ coefficients.
+Indeed, let $P=\prod_i P_i(X_i)$ with $P_i$ the monic vanishing polynomial
+on the selected labels of class $i$. The kernel in the whole ring is $(P)$ by
+pairwise comaximality. For $0\le u_i<s_i$, consider the normal forms of
+$T^j P\prod_i X_i^{u_i}$. Give reduced monomials the order of first comparing
+their $T$-degrees and then their residue exponent vectors lexicographically.
+Their leading terms are
+\[
+  T^{j+C(u)}\prod_i X_i^{v_i},\qquad
+  C(u)=\sum_i\left\lfloor\frac{a_i+u_i}{s_i}\right\rfloor,
+  \quad v_i=(a_i+u_i)\bmod s_i .
+\]
+In every other term the floors cannot increase. If their sum remains unchanged,
+each floor equals its original value and at least one residue strictly decreases,
+with none increasing. These leading terms are distinct since $u\mapsto v$ is
+a permutation. Therefore a linear combination over the field has $T$-degree
+equal to the largest of the participating $j+C(u)$. The above products span
+$(P)$, so intersecting it with the subspace of degree less than $L$ leaves
+exactly $\sum_u (L-C(u))_+$ dimensions. Expanding according to the number
+of carries gives the claimed formula.
+\paragraph{An asymmetric finite-length bound.}
+For an anchored two-class rule with $w>h$ and $L>1$, a second scheme gives the share profile $(hL,1)$. Use the leading coefficient of a random polynomial of degree at most $hL-1$ as the secret, and give each $B$ participant its evaluation at a distinct nonzero point. Group the coefficients in order of increasing degree into $L$ blocks of $h$. Share every coefficient of block $j$ among the $A$ participants by an independent $(wj)$-threshold scheme (an unattainable threshold releases nothing). A coalition of $a$ such participants learns the first $h\min(L,\lfloor a/w\rfloor)$ coefficients. After subtracting that known prefix and dividing evaluations by the corresponding power of the nonzero point, the remaining evaluations are of an ordinary polynomial on the unknown suffix. They determine the leading coefficient exactly at the residual threshold. Below it, a monic polynomial of the suffix degree vanishing at all those points witnesses privacy. Combining independent copies of this scheme and Theorem~1 for a vector secret, in proportions that equalize the two share lengths, gives the information ratio
+\[
+              \frac{h(Lw-1)}{h(L-1)+w-1}<w .
+\]
+Here the fraction of copies using the second scheme is $(w-h)/(h(L-1)+w-1)$. The use of a complementary share profile follows the approach of [3, Section~5].

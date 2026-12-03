@@ -1,0 +1,19 @@
+\paragraph{A field and algorithms.}
+Write $W=\sum_i n_is_i$ with $n_i$ the population of each class.
+Choose a prime $p>W+1$ with $p\le2(W+2)$. Process participants in
+nonincreasing order of their block size. At step $t$, the current width
+$w$ satisfies $tw\le W$. The powered tag must avoid $1$ and the prior $t-1$
+powered tags. At most $tw$ nonzero labels are excluded, so a scan of
+$\mathbb F_p^{\times}$ succeeds. A deterministic sieve up to $2(W+2)$
+also finds $p$. No roots of unity are needed.
+Sample $M-1$ independent uniform field elements and set the last coefficient
+so that all $M$ coefficients sum to the specified secret. A class-$i$
+participant receives $S/s_i$ evaluations, each of a polynomial of degree
+at most $s_iL-1$. Horner's method costs $O(M)$ field operations per
+participant. Given $K=\sum_i a_iS/s_i$ observed scalars of an authorized
+coalition, elimination on its $K\times M$ linear system recovers the
+whole dealer vector in $O(K M^2)$ field operations and $O(M^2)$ working
+storage using incremental row elimination. These costs are polynomial in
+the explicit code dimension; the product $S$ can grow exponentially with
+the number of nontrivial classes.
+

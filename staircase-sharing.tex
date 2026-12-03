@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.82in,bottom=.84in,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{blueink}{RGB}{27,65,90}
+\hypersetup{colorlinks=true,urlcolor=blueink,linkcolor=blueink,pdftitle={Bounded shares for regular staircase secret sharing}}
+\pagestyle{fancy}\fancyhf{}\lhead{Information-theoretic cryptography}\rhead{Research draft \enspace / \enspace November 2026}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 0.5pt minus 0.3pt}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}{\LARGE\bfseries Bounded shares for regular staircase secret sharing}\end{center}
+\textbf{Abstract.} Two classes of participants are interchangeable within each class. A coalition receives one unit for each complete group of $w$ first-class participants and one unit for each complete group of $h$ second-class participants. It can reconstruct the secret on accumulating $L$ units. We construct a perfect linear scheme giving $h$ field symbols to a participant of the first class and $w$ to one of the second. The bound holds for all $L$. Arbitrarily translated regular staircases require at most one additional symbol per participant in a class with a positive minimum. The construction extends to any fixed number of classes. We also determine the exact rank of every coalition's observation map.
+
+\section{The length dependence in secret sharing}
+Write $a,b$ for the two class counts of a coalition. An axis-anchored regular staircase has minimal qualified counts $(0,Lh),(w,(L-1)h),\ldots,(Lw,0)$ when the populations admit all these sets. Its access rule is
+\[
+          \lfloor a/w\rfloor + \lfloor b/h\rfloor\ge L .
+\]
+Reconstruction must be exact for each qualified coalition. For every unqualified coalition, the joint distribution of all its shares must be identical for every possible secret value. Share lengths below are measured in field symbols, with one symbol for the secret.
+
+Padr\'o and S\'aez studied bipartite secret sharing in an earlier version at EUROCRYPT~'98 and in the \emph{IEEE Transactions on Information Theory} [1]. Gyarmati [2, conclusion] explicitly asked for efficient schemes for regular staircases, reporting that the general construction then known had share size proportional to staircase length. Entropy bounds and realizations for special cases, including height one and certain short staircases, are known [2,3]. We address the dependence on length at fixed positive widths and heights, including both greater than one.
+
+\begin{center}
+\begin{tabular}{@{}ccccl@{}}
+\toprule $a$ & $b$ & $\lfloor a/2\rfloor+\lfloor b/2\rfloor$ & observation rank & secret\\
+\midrule
+2 & 4 & 3 & 12 & recovered\\
+3 & 3 & 2 & 11 & uniform after observation\\
+4 & 2 & 3 & 12 & recovered\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $w=h=2$ and $L=3$, six people may reconstruct the secret or learn nothing about it. In the middle row, eleven independent linear measurements of a twelve-dimensional random vector still leave the entire one-symbol secret undetermined. The same two-symbol share length works for every $L$. The known Shannon lower bound of $3/2$ for the equal-step staircase with an interior corner [3, Theorem~4.2] shows that two is optimal among scalar linear schemes with shares counted in integral symbols. The optimum with arbitrary secret block length remains between $3/2$ and $2$ for arbitrarily long such staircases; some short cases have sharper known results [2].
+\newpage
+\section{A single algebra for all classes}
+Let there be $d$ classes, with $n_i$ participants and integer block size $s_i\ge1$ in class $i$. Fix $L\ge1$. A coalition with counts $a_i$ qualifies exactly when $\sum_i\lfloor a_i/s_i\rfloor\ge L$. Put $S=\prod_i s_i$, $M=LS$.
+
+\textbf{Theorem 1.} There is a perfect linear scheme for this access rule with share length $S/s_i$ for each class-$i$ participant. For two classes this gives the length-independent bound $\max(w,h)$. The field can be chosen to have order linear in $\sum_i n_i s_i$.
+
+\textbf{Construction.} Over a finite field $\F_q$, use
+\[
+ R=\F_q[T,X_1,\ldots,X_d]/(X_1^{s_1}-T,\ldots,X_d^{s_d}-T).
+\]
+Successive division by monic polynomials gives the basis $X^e=\prod_iX_i^{e_i}$, $0\le e_i<s_i$, over $\F_q[T]$. All arguments use this free-module description, which also applies when the ring has zero divisors. Let $V_L$ consist of elements whose normal-form coefficients in $T$ have degree below $L$. The dealer samples $F\in V_L$ uniformly conditional on $F(1,\ldots,1)=z$, the desired secret. For a uniformly random secret, $F$ is uniform on its entire $M$-dimensional space.
+
+Assign a class-$i$ participant a label $x\in\F_q^\times$ so that all powered tags $x^{s_i}$ are distinct across participants and differ from $1$. Its share is the residue of $F$ modulo $X_i-x$. This sets $T=x^{s_i}$, leaving exactly $S/s_i$ coefficients on the basis in the other variables. The share need not be evaluated at points on a curve.
+
+\textbf{Privacy.} For a coalition let $A_i$ denote its class-$i$ labels and put
+\[ P_i(X_i)=\prod_{x\in A_i}(X_i-x),\qquad P=\prod_i P_i(X_i). \]
+For unqualified counts the $T$-degree of $P$ is at most $\sum_i\lfloor a_i/s_i\rfloor<L$, so $P\in V_L$. It vanishes in every coalition share but $P(1,\ldots,1)\ne0$. Adding a multiple of $P$ bijects the compatible dealer polynomials for any two secrets. Thus even the joint view reveals zero information.
+
+\textbf{Reconstruction.} The evaluation ideals $(X_i-x)$ are pairwise comaximal since each contains $T-x^{s_i}$ and the tags are distinct. Their intersection is their product $(P)$. If $F$ vanishes in all coalition shares, write $F=PH$. Put $Q_i=\prod_{x\in A_i}(X_i^{s_i}-x^{s_i})/(X_i-x)$, taking each quotient in the ordinary polynomial ring before reduction. Then
+\[
+       F\prod_i Q_i=D(T)H,\qquad D(T)=\prod_{i,x\in A_i}(T-x^{s_i}).
+\]
+Multiplying by $Q_i$ raises the $T$-degree by at most
+$\lfloor(s_i-1)(a_i+1)/s_i\rfloor=a_i-\lfloor a_i/s_i\rfloor$.
+For a qualified coalition the resulting degree is strictly below $\sum_i a_i=\deg D$. In the free module, a nonzero coefficient of $D H$ would have degree at least $\deg D$. Hence $H=0$. The observations determine all of $F$ and therefore $z$. \hfill$\square$
+\input{implementation}
+\newpage
+\section{Coalition ranks and unequal step sizes}
+\input{rank}
+\newpage
+\section{General regular and periodic staircases}
+\input{offsets}
+\medskip
+\textbf{Scope.} These bounds concern shares relative to the secret. For fixed block sizes, a field element uses $O(\log N)$ bits for $N$ participants. The secret has the same symbol size. The $\max(w,h)$ bound is an upper bound on the unrestricted information ratio of the axis-anchored staircase. It does not determine that ratio in general.
+
+\newpage
+\section{Weighted groups and finite checks}
+\input{weighted}
+
+\paragraph{A worked example.} In the example of Section~1 choose $\F_{29}$, with labels $2,\ldots,7$ in the first class and $8,\ldots,13$ in the second. The twelve squares are distinct and avoid $1$. The ring satisfies $X^2=Y^2=T$. The dealer's basis is
+$T^j,\ T^jX,\ T^jY,\ T^jXY$ for $j=0,1,2$. An $A$ participant receives the two coefficients on $1,Y$ after setting $X=x$ and $T=x^2$. A $B$ participant receives the coefficients on $1,X$. For the coalition of the first three labels in each class, $P=(X-2)(X-3)(X-4)(Y-8)(Y-9)(Y-10)$ lies in $V_3$. Its value at the dealer point is nonzero. The rank formula shows that its multiples by field scalars account for every difference between compatible dealer vectors. The transcript program holds the six shares fixed and obtains all 29 possible secrets, one per compatible vector. Moving one participant from the first class to the second gives an invertible observation map.
+
+\textbf{Verification.} The programs compare linear recoverability with the access rule on 7,424 unweighted coalitions, then compare exact nullities on 2,048 coalitions. Further tests cover 23,552 coalitions in translated structures, using a single matrix containing the public dummy constraints and all independent secret components. Another 2,848 coalitions check weighted blocks, including repeated-root scalar polynomials. The archive includes code, parameters and reference outputs.
+
+\textbf{Development and verification status.} OpenAI ChatGPT (Codex) was used for problem selection, the construction and proofs in Sections 1--5, drafting, and verification code. This research draft awaits independent human review.
+\begin{thebibliography}{3}\raggedright
+\bibitem{ps} C. Padr\'o and G. S\'aez. Secret sharing schemes with bipartite access structure. \emph{IEEE Transactions on Information Theory} 46 (2000). Earlier version at EUROCRYPT~'98. \href{https://web.mat.upc.edu/carles.padro/papers/bipaces.html}{Author page with correction}.
+\bibitem{gy} M. Gyarmati. Secret sharing on regular bipartite access structures. \emph{Designs, Codes and Cryptography} 91, 1951--1971 (2023). \href{https://doi.org/10.1007/s10623-023-01187-8}{doi:10.1007/s10623-023-01187-8}.
+\bibitem{cmp} L. Csirmaz, F. Mat\'u\v{s}, and C. Padr\'o. Bipartite secret sharing and staircases. \emph{Discrete Mathematics} 347 (2024), 113909. \href{https://doi.org/10.1016/j.disc.2024.113909}{doi:10.1016/j.disc.2024.113909}.
+\end{thebibliography}
+\end{document}
